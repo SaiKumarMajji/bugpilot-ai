@@ -25,3 +25,9 @@ coverage/
 # Temporary files
 uploads/
 tmp/
+
+# Compiled isolated foundation tests
+.test-dist/
+.npm-cache/
+.mongodb-binaries/
+.mongodb-test-data/

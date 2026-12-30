@@ -1,0 +1,15 @@
+# BE002 isolated test setup — proposed, not installed
+
+Historical proposal prepared before approval. **Subsequently explicitly approved and executed**: package12.1.0 installed with scripts disabled, official8.3.16 binary downloaded with checksum checking, isolated integration passed. Actual user answer: “Approve this isolated test setup and download”; exact answer timestamp not recorded. See [verification](../04-test/BUILD-BE-002-verification.md). The proposal wording below records the pre-approval decision basis.
+
+The user requested a zero-cost proposal before any installation or binary download. No approved test deployment or local mongod/mongosh command was found in the recorded inventory. No actual application URI was inspected or used.
+
+Propose one dev-only dependency, **mongodb-memory-server-core**, pinned to a reviewed registry version before installation. Unlike mongodb-memory-server it has no install-time binary download hook. Permit an explicit, separate download of a pinned compatible MongoDB Community Windows x64 binary from the official MongoDB distribution host. No Docker, Atlas account, billing, paid service or persistent service installation.
+
+The harness will start one temporary WiredTiger replica-set member bound to 127.0.0.1 on a dynamically selected port, using only a newly owned temporary data directory. It will generate its own URI in memory and never load MONGODB_URI or actual environment files. Only synthetic test documents and explicitly named probe collections in a unique test database; no business models, real accounts, database drops, collection drops or index synchronization. Teardown stops only its owned process and removes only its verified owned temporary files. Do not print server logs, URI or raw driver errors.
+
+Tests: real connection, topology and read-only transaction check, two-document commit, callback-throw rollback, unique-index violation in synthetic fixtures, safe shutdown/readiness loss and session release. A standalone fixture separately proves rejection if resources permit. Unit doubles remain labelled mocks.
+
+Approval requested for this concrete approach: pin dev-only mongodb-memory-server-core to **12.1.0** (public npm metadata checked), review its resolved engines/dependencies, and explicitly download/start **MongoDB Community 8.3.16 Windows x64** (current package release default documented upstream). Verify official availability before download; do not silently substitute a version. Keep downloads in an ignored workspace-local cache. Package/lockfile changes are included in the approval request. This document alone authorizes nothing. Managed subprocess/network restrictions may still block execution; report actual results, never replace the integration gate with mock success.
+
+Sources consulted: [package selection and replica sets](https://typegoose.github.io/mongodb-memory-server/docs/guides/quick-start-guide/), [supported systems](https://typegoose.github.io/mongodb-memory-server/docs/guides/supported-systems/). Windows is listed as supported; local compatibility remains unverified. No installation/download performed while preparing this proposal.
